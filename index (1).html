@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F7F6F3">
+<title>קשרים</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+:root{
+  --bg:#F7F6F3; --card:#FFFFFF; --ink:#25272C; --muted:#6E727A; --faint:#9A9EA5; --line:#E9E6E0;
+  --accent:#4E7F6E;
+  --star:#C9971F; --starbg:#FBF3DC;
+  --c-curators:#4E8C76; --b-curators:#E4F0EA;
+  --c-galleries:#C27455; --b-galleries:#F7E7DF;
+  --c-museums:#4F78A6; --b-museums:#E3EBF5;
+  --c-collectors:#8467A6; --b-collectors:#EEE7F6;
+  --r:14px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Assistant,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.45}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--accent)}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px}
+header{position:sticky;top:0;z-index:20;background:rgba(247,246,243,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.top{display:flex;align-items:center;gap:8px;padding:10px 0 8px}
+.brand{font-weight:700;font-size:21px;letter-spacing:.2px;flex:1}
+.iconbtn{border:1px solid var(--line);background:var(--card);border-radius:12px;height:40px;min-width:40px;padding:0 11px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:15px}
+.iconbtn:active{transform:scale(.97)}
+.search{position:relative}
+.search input{width:100%;height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:0 44px 0 40px;font:inherit;font-size:17px;outline:none;color:var(--ink)}
+.search input:focus{border-color:#BFCFC8;box-shadow:0 0 0 3px #E4F0EA}
+.search .mag{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--faint);pointer-events:none}
+.search input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.search .clear{position:absolute;left:6px;top:50%;transform:translateY(-50%);border:0;background:none;width:36px;height:36px;border-radius:50%;color:var(--muted);font-size:18px;display:none}
+.search.has .clear{display:block}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;height:38px;padding:0 14px;display:inline-flex;align-items:center;gap:6px;font-size:15px;white-space:nowrap}
+.chip .n{color:var(--faint);font-size:13px}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip.on .n{color:#C9CCD1}
+.chip.cat.on{background:var(--cc);border-color:var(--cc)}
+.chip.on .n{color:rgba(255,255,255,.8)}
+.chip .dot{width:8px;height:8px;border-radius:50%;background:var(--cc)}
+.chip.on .dot{background:#fff}
+.filterbar{display:flex;gap:7px;overflow-x:auto;padding:0 0 10px;scrollbar-width:none}
+.filterbar::-webkit-scrollbar{display:none}
+.fchip{flex:none;border:1px solid transparent;background:var(--bb);color:var(--cc);border-radius:999px;height:34px;padding:0 12px;font-size:14px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.fbtn{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;height:34px;padding:0 13px;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.fbtn .badge{background:var(--cc);color:#fff;border-radius:999px;font-size:12px;padding:0 7px;line-height:18px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:6px 14px 12px;margin:0 0 12px}
+.panel h4{margin:12px 0 6px;font-size:14px;color:var(--muted);font-weight:600}
+.panel .opts{display:flex;flex-wrap:wrap;gap:6px}
+.opt{border:1px solid var(--line);background:#fff;border-radius:999px;min-height:36px;padding:4px 12px;font-size:14.5px;display:inline-flex;align-items:center;gap:6px}
+.opt .n{color:var(--faint);font-size:12.5px}
+.opt.on{background:var(--cc);border-color:var(--cc);color:#fff}
+.opt.on .n{color:rgba(255,255,255,.85)}
+.panel .foot{display:flex;justify-content:space-between;margin-top:14px}
+.linkbtn{border:0;background:none;color:var(--accent);font-weight:600;padding:8px 2px}
+.status{font-size:13px;color:var(--muted);padding:2px 0 8px;display:flex;align-items:center;gap:8px}
+.status button{border:0;background:none;color:var(--accent);font-weight:600;padding:4px 0;font-size:13px}
+main{padding:12px 0 90px}
+.group{margin:4px 0 18px}
+.ghead{display:flex;align-items:center;justify-content:space-between;margin:0 2px 8px}
+.ghead h3{margin:0;font-size:15px;font-weight:700;display:flex;align-items:center;gap:7px}
+.ghead h3 .dot{width:9px;height:9px;border-radius:50%;background:var(--cc)}
+.ghead h3 .n{color:var(--faint);font-weight:500}
+.list{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.row{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:right;border:0;background:none;padding:12px 14px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row:active{background:#FAF9F6}
+.row .bar{width:4px;align-self:stretch;border-radius:4px;background:var(--cc);opacity:.75;flex:none}
+.row .body{flex:1;min-width:0}
+.row .nm{font-weight:600;font-size:16.5px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.row .sub{color:var(--muted);font-size:14px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.tag{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:600;border-radius:6px;padding:1px 7px;line-height:18px;white-space:nowrap}
+.tag.star{background:var(--starbg);color:#8A6510}
+.tag.writer{background:#EEF1F4;color:#4D5965}
+.tag.former{background:#F1EFEB;color:#7A7368}
+.tag.unv{background:#FFF4E5;color:#9A5B00}
+.more{display:block;width:100%;border:0;border-top:1px solid var(--line);background:#FCFBF9;color:var(--accent);font-weight:600;padding:12px}
+.empty{text-align:center;padding:28px 10px;color:var(--muted)}
+.empty .big{font-size:18px;color:var(--ink);font-weight:600;margin-bottom:6px}
+.sugg{display:flex;flex-direction:column;gap:6px;margin:14px auto 0;max-width:420px}
+.sugg button{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;text-align:right;display:flex;align-items:center;gap:8px}
+.sugg .dot{width:8px;height:8px;border-radius:50%;background:var(--cc);flex:none}
+.sugg small{color:var(--faint);margin-inline-start:auto}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;background:var(--accent);color:#fff;font-weight:600;height:46px;padding:0 18px;font-size:16px;text-decoration:none}
+.cta.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+/* sheet */
+.sheet{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;display:none;-webkit-overflow-scrolling:touch}
+.sheet.open{display:block}
+.sheet .shead{position:sticky;top:0;z-index:2;background:rgba(247,246,243,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.sheet .shead .wrap{display:flex;align-items:center;gap:10px;height:56px}
+.sheet .shead .ttl{flex:1;font-weight:600;color:var(--muted);font-size:15px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--bb);color:var(--cc);border-radius:999px;padding:3px 11px;font-size:13.5px;font-weight:600}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:var(--cc)}
+.dhead{padding:18px 0 6px}
+.dhead h1{margin:8px 0 2px;font-size:26px;line-height:1.2}
+.dhead .en{color:var(--muted);direction:ltr;text-align:right;font-size:15px}
+.dhead .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.act{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--card);border-radius:12px;min-height:44px;padding:6px 13px;text-decoration:none;color:var(--ink);font-size:15px;max-width:100%}
+.act .lbl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr}
+.act small{color:var(--muted);font-size:12px}
+.act .ic{width:20px;height:20px;flex:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:4px 16px;margin:12px 0}
+.field{padding:11px 0;border-top:1px solid var(--line)}
+.field:first-child{border-top:0}
+.field .k{font-size:13px;color:var(--muted);margin-bottom:2px}
+.field .v{white-space:pre-line;word-break:break-word}
+.field .v a{word-break:break-all}
+.facts{display:flex;flex-wrap:wrap;gap:6px}
+.fact{background:#F4F3EF;border-radius:8px;padding:4px 10px;font-size:14px}
+.fact b{font-weight:600}
+.fact.yes{background:#E6F2EC;color:#2F6B54}.fact.some{background:#FBF3DC;color:#7D5C10}.fact.no{background:#F6E9E6;color:#94493A}
+.contacts{list-style:none;margin:0;padding:0}
+.contacts li{padding:4px 0}
+.contacts li.former{color:var(--faint)}
+.sec{margin:20px 0 6px;font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px}
+.rels{display:flex;flex-direction:column;gap:8px}
+.rel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.rel .main{display:flex;align-items:center;gap:8px;border:0;background:none;padding:0;width:100%;text-align:right;font-weight:600}
+.rel .main .dot{width:8px;height:8px;border-radius:50%;background:var(--cc);flex:none}
+.rel .main small{color:var(--faint);font-weight:500;margin-inline-start:auto}
+.rel.former .main{color:var(--muted)}
+.rel .also{margin-top:6px;font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.rel .also button{border:1px solid var(--line);background:#FCFBF9;border-radius:999px;padding:3px 10px;font-size:13.5px}
+details.fold{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin:12px 0;padding:0 16px}
+details.fold summary{list-style:none;cursor:pointer;padding:14px 0;font-weight:600;display:flex;align-items:center;gap:8px}
+details.fold summary::-webkit-details-marker{display:none}
+details.fold summary::after{content:"›";margin-inline-start:auto;transform:rotate(90deg);color:var(--faint);font-size:20px;transition:.2s}
+details.fold[open] summary::after{transform:rotate(-90deg)}
+details.fold .inner{padding-bottom:10px}
+.log{white-space:pre-line;font-size:14px;color:var(--muted)}
+.dock{position:sticky;bottom:0;padding:12px 0 calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 70%,rgba(247,246,243,0))}
+.dock .cta{width:100%}
+/* modal */
+.modal{position:fixed;inset:0;z-index:80;background:rgba(30,32,36,.38);display:none;align-items:flex-end;justify-content:center}
+.modal.open{display:flex}
+.modal .box{background:var(--card);width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bottom))}
+@media(min-width:700px){.modal{align-items:center}.modal .box{border-radius:20px}}
+.modal h3{margin:0 0 4px;font-size:18px}
+.modal p{margin:0 0 12px;color:var(--muted);font-size:14px}
+.modal textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;resize:vertical;outline:none}
+.modal textarea:focus{border-color:#BFCFC8}
+.modal .btns{display:flex;gap:8px;margin-top:12px}
+.modal .btns .cta{flex:1}
+/* follow */
+.tabs{display:flex;gap:6px;margin:14px 0}
+.tabs button{flex:1;border:1px solid var(--line);background:var(--card);border-radius:12px;height:44px;font-weight:600}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.frow{display:flex;align-items:center;gap:10px;padding:11px 14px;border-top:1px solid var(--line)}
+.frow:first-child{border-top:0}
+.frow .body{flex:1;min-width:0}
+.frow .nm{font-weight:600;border:0;background:none;padding:0;text-align:right;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.frow .sub{font-size:13.5px;color:var(--muted)}
+.frow .go{border:1px solid var(--line);border-radius:10px;height:38px;padding:0 12px;display:inline-flex;align-items:center;text-decoration:none;color:var(--ink);background:#fff;font-size:14px}
+.frow .tick{width:40px;height:40px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-size:18px;color:transparent}
+.frow .tick.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.frow.done .nm{color:var(--faint);text-decoration:line-through}
+.note{font-size:13.5px;color:var(--muted);margin:8px 2px}
+/* gate */
+.gate{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:30px 10px}
+.gate img{width:72px;height:72px;border-radius:18px}
+.gate h2{margin:4px 0 0}
+.gate p{margin:0;color:var(--muted);max-width:340px}
+.err{background:#FBEDEA;color:#8A3B2C;border-radius:12px;padding:10px 14px;font-size:14px;margin:10px 0}
+.spin{width:22px;height:22px;border:3px solid #DDE7E2;border-top-color:var(--accent);border-radius:50%;animation:sp 0.8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:99;opacity:0;transition:.25s;pointer-events:none}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<header id="hdr" hidden>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">קשרים</div>
+      <button class="iconbtn" id="btnFollow" title="עוד לא עוקבת">👥 <span>מעקב</span></button>
+      <button class="iconbtn" id="btnNote" title="הערה כללית">✏️ <span>הערה</span></button>
+    </div>
+    <div class="search" id="searchBox">
+      <svg class="mag" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="חיפוש: שם, מוסד, עיר, תחום…" autocomplete="off" enterkeyhint="search">
+      <button class="clear" id="qClear" aria-label="ניקוי">✕</button>
+    </div>
+    <div class="chips" id="cats"></div>
+    <div class="filterbar" id="fbar"></div>
+  </div>
+</header>
+
+<main class="wrap" id="main"></main>
+
+<div class="sheet" id="sheet"></div>
+<div class="modal" id="modal"><div class="box" id="mbox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+/* ================= הגדרות ================= */
+const CLIENT_ID = '524100262637-u2gfphsuogvtpsm3bgspapce1jpu8fcu.apps.googleusercontent.com';
+const LOGIN_HINT = 'odelia.gal.art@gmail.com';
+const NOTE_TO = 'odelia.gal.art@gmail.com';
+const SCOPE = 'https://www.googleapis.com/auth/spreadsheets.readonly';
+const CATS = {
+  curators:   {id:'1UXJva2BVmlw2c2CYuQfqiW3tWsX_VdujeQHGFBy5j2A', label:'אוצרים'},
+  galleries:  {id:'1-Ax0XwrHoxpvRgTRsxgF43-T-znFvzVs5hHBnlOyf-E', label:'גלריות'},
+  museums:    {id:'1RnUF9clz5woSYzFnxgN886oobwiKLTTmzw2s5X9t6G4', label:'מוזיאונים'},
+  collectors: {id:'1T9-QrbeXbVgBj_olBYJFtRcO_L4CoVa1MOUcoN-gpaU', label:'אספנים'},
+};
+const ORDER = ['curators','galleries','museums','collectors'];
+const NETS = {ig:'אינסטגרם', fb:'פייסבוק', li:'לינקדאין'};
+const LS_CACHE='kesharim.cache.v1', SS_TOKEN='kesharim.token', LS_DONE='kesharim.done.v1', LS_CONSENT='kesharim.consented';
+
+/* ================= עזרים ================= */
+const $=s=>document.querySelector(s);
+function h(tag,attrs,...kids){const el=document.createElement(tag);if(attrs)for(const[k,v]of Object.entries(attrs)){if(v==null||v===false)continue;if(k==='class')el.className=v;else if(k==='text')el.textContent=v;else if(k==='style')el.setAttribute('style',v);else if(k.startsWith('on'))el.addEventListener(k.slice(2),v);else el.setAttribute(k,v===true?'':v);}for(const c of kids.flat()){if(c==null||c===false||c==='')continue;el.append(c instanceof Node?c:document.createTextNode(String(c)));}return el;}
+function catStyle(cat){return `--cc:var(--c-${cat});--bb:var(--b-${cat})`;}
+const FIN={'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'};
+function norm(s){return (s||'').toString().toLowerCase().replace(/[֑-ׇ]/g,'').normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/[ךםןףץ]/g,c=>FIN[c]).replace(/[״"׳'`´’]/g,'').replace(/[^0-9a-zא-ת]+/g,' ').trim();}
+const TITLES=new Set(['דר','פרופ','dr','prof','פרופסור']);
+function stripTitles(n){return n.split(' ').filter(t=>!TITLES.has(t)).join(' ');}
+const EMAIL_RE=/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
+function emails(s){return [...new Set((s||'').match(EMAIL_RE)||[])];}
+function phones(s){return [...new Set(((s||'').match(/\+?\d[\d\- ]{6,}\d/g)||[]).map(p=>p.trim()))];}
+function firstUrl(s){if(!s)return'';const m=s.match(/https?:\/\/[^\s;,)]+/i);if(m)return m[0].replace(/[.)]+$/,'');const d=s.match(/(^|\s)([a-z0-9-]+\.)+[a-z]{2,}(\/[^\s;,)]*)?/i);if(d&&!/@/.test(d[0]))return 'https://'+d[0].trim();return'';}
+function shortUrl(u){try{const x=new URL(u);let p=decodeURIComponent(x.pathname);if(p==='/')p='';if(p.length>22)p=p.slice(0,22)+'…';return x.hostname.replace(/^www\./,'')+p;}catch(e){return u;}}
+function linkText(s){const f=document.createDocumentFragment();const re=/(https?:\/\/[^\s]+)|([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})/g;let last=0,m;while((m=re.exec(s))){f.append(s.slice(last,m.index));if(m[1]){const u=m[1].replace(/[).,;:]+$/,'');f.append(h('a',{href:u,target:'_blank',rel:'noopener'},shortUrl(u)));f.append(m[1].slice(u.length));}else f.append(h('a',{href:'mailto:'+m[2]},m[2]));last=re.lastIndex;}f.append(s.slice(last));return f;}
+function getter(headers){const H=(headers||[]).map(x=>(x||'').toString().trim());return(row,...keys)=>{for(const k of keys){let i=H.indexOf(k);if(i<0)i=H.findIndex(x=>x.startsWith(k));if(i>=0&&row[i]!=null){const v=String(row[i]).trim();if(v)return v;}}return'';};}
+function netStatus(v){v=(v||'').trim();if(!v)return'עוד לא טופל';if(/^עוקב/.test(v))return'עוקבת';if(/בקשה/.test(v))return'נשלחה בקשה';if(/לא קיים|לא נמצא/.test(v))return'לא קיים';return v;}
+function yn(v){v=(v||'').trim();if(!v||/^(לא נמצא|לא צוין|לא ידוע|לא רלוונטי)/.test(v))return'לא ידוע';if(/^כן/.test(v))return'כן';if(/^(לפעמים|חלקית)/.test(v))return'לפעמים';if(/^לא/.test(v))return'לא';return'אחר';}
+function cityShort(c){c=(c||'').split(/[,(]/)[0].trim();if(/^תל אביב/.test(c))return'תל אביב';return c;}
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove('show'),2200);}
+function timeAgo(ts){const d=(Date.now()-ts)/60000;if(d<1)return'עכשיו';if(d<60)return`לפני ${Math.round(d)} דק׳`;const dt=new Date(ts);const today=new Date();const hm=dt.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'});if(dt.toDateString()===today.toDateString())return`היום ${hm}`;return dt.toLocaleDateString('he-IL',{day:'numeric',month:'numeric'})+' '+hm;}
+function todayKey(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+
+/* ================= בניית רשומות ================= */
+function nameKeys(name){
+  const out=new Set([name]);
+  const noPar=name.replace(/\([^)]*\)/g,'').trim(); out.add(noPar);
+  (name.match(/\(([^)]*)\)/g)||[]).forEach(p=>out.add(p.slice(1,-1)));
+  const dash=noPar.split(/\s[–—-]\s/)[0].trim(); out.add(dash);
+  return [...out];
+}
+const GENERIC=new Set(['גלריה','מוזיאון','גלריה שיתופית','גלריה עירונית','הגלריה','אוסף פרטי','בית האמנים','עצמאית','אוצרת עצמאית']);
+function base(cat,name,extra){return Object.assign({cat,id:cat+':'+name+':'+Math.random().toString(36).slice(2,7),name,en:'',sub:'',tags:[],main:[],more:[],emails:[],phones:[],site:'',nets:{},check:'',checkDate:'',relText:'',keys:[],f:{},sx:'',relMap:new Map(),facts:null,contacts:null},extra);}
+function addF(r,g,v){if(v==null||v==='')return;(r.f[g]=r.f[g]||[]).push(v);}
+function checkInfo(r,g,row){r.check=g(row,'⚠️ לבדוק','לבדוק');r.checkDate=g(row,'תאריך בדיקה','תאריך');if(/🔎\s*לאמת/.test(r.check)){r.tags.push(['unv','🔎 עוד לא אומת']);addF(r,'unv','🔎 עוד לא אומת');}}
+
+function buildCurators(values){
+  const g=getter(values[0]);const out=[];
+  for(const row of values.slice(1)){
+    let raw=g(row,'שם');if(!raw||/^מכאן ומטה/.test(raw))continue;
+    const nameLines=raw.split(/\n/).map(s=>s.trim()).filter(Boolean);
+    const roleRaw=g(row,'תפקיד / תחום','תפקיד');
+    const lines=roleRaw.split(/\n/).map(s=>s.trim()).filter(Boolean);
+    const writer=lines.filter(l=>l.startsWith('✍️')).map(l=>l.replace(/^✍️\s*/,''));
+    const role=lines.filter(l=>!l.startsWith('✍️')).join(' · ').replace(/⭐\s*/g,'');
+    const place=g(row,'מקום / שיוך','מקום').replace(/\s*\n\s*/g,' ');
+    const prev=g(row,'מוסדות קודמים');
+    const r=base('curators',nameLines[0].replace(/⭐/g,'').trim());
+    r.en=g(row,'שם באנגלית').replace(/\s*\n\s*/g,' / ');
+    r.sub=[role,place].filter(Boolean).join(' · ');
+    const star=/⭐/.test(roleRaw)||/⭐/.test(raw);
+    if(star){r.tags.push(['star','⭐ רלוונטי עכשיו']);addF(r,'star','⭐ רלוונטי עכשיו');}
+    if(writer.length){r.tags.push(['writer','✍️ כותב/ת']);addF(r,'writer','✍️ כותב/ת');}
+    if(/^לשעבר/.test(place)||/\(לשעבר\)/.test(roleRaw)){r.tags.push(['former','לשעבר']);}
+    r.main=[['תפקיד / תחום',role],['מקום / שיוך',place],['מוסדות קודמים',prev],['כותב/ת ב…',writer.join('\n')]];
+    const mailRaw=g(row,'מייל מקצועי'),phoneRaw=g(row,'טלפון');
+    r.emails=emails(mailRaw);r.phones=phones(phoneRaw);
+    r.site=firstUrl(g(row,'אתר'));
+    if(phoneRaw&&phoneRaw.replace(/[\d\-+ ]/g,'').trim())r.more.push(['טלפון (פירוט)',phoneRaw]);
+    if(mailRaw&&mailRaw.replace(EMAIL_RE,'').replace(/[;, ]/g,''))r.more.push(['מייל (פירוט)',mailRaw]);
+    r.more.push(['הערות מהקובץ המקורי',g(row,'הערות מהקובץ')]);
+    for(const[k,lab]of Object.entries(NETS)){const st=netStatus(g(row,lab));r.nets[k]={url:firstUrl(g(row,'קישור '+lab)),status:st,track:true};addF(r,k,st);}
+    checkInfo(r,g,row);
+    // שיוך
+    const P=place+' '+prev;
+    if(/מוזיאון|המשכן|מוז״א|מוז"א|מוזאון/.test(P))addF(r,'aff','מוזיאון');
+    if(/גלרי|חלל|בית האמנים|סדנאות|סדנת|מקום לאמנות/.test(P))addF(r,'aff','גלריה / חלל');
+    if(/בצלאל|אוניברסיט|מכללה|שנקר|טכניון|מדרשה|סמינר|האקדמי|מרצה/.test(P+' '+role))addF(r,'aff','אקדמיה');
+    if(/אוסף/.test(P))addF(r,'aff','אוסף');
+    if(/עצמאי/.test(P+' '+role))addF(r,'aff','עצמאי/ת');
+    if(/יריד|מגזין|עיתון|הארץ|כלכליסט/.test(P))addF(r,'aff','מדיה / יריד');
+    if(!r.f.aff)addF(r,'aff','אחר / לא צוין');
+    const F=role+' '+writer.join(' ');
+    [['רישום','רישום'],['הדפס','הדפס|ציאנוטייפ|תחריט'],['ציור','ציור'],['פיסול','פיסול|פסל'],['צילום','צילום'],['קרמיקה','קרמיקה|פורצלן'],['טקסטיל','טקסטיל|רקמה|ליבוד|אריגה'],['מיצב','מיצב'],['וידאו / מדיה','וידאו|מדיה|דיגיטל|סאונד'],['עיצוב','עיצוב|אדריכל'],['איור','איור|קומיקס'],['קראפט','קראפט|מלאכ'],['מחקר / ביקורת','מחקר|חוקר|ביקורת|מבקר|היסטוריונ|תולדות']].forEach(([lab,re])=>{if(new RegExp(re).test(F))addF(r,'field',lab);});
+    r.relText=[place,prev].join(' ; ');
+    r.keys=[...nameLines.map(n=>n.replace(/⭐/g,'').trim()),r.en.split(' / ')[0].replace(/\(.*?\)/g,'')].filter(Boolean);
+    r.sx=norm([raw,r.en,role,place,prev,writer.join(' ')].join(' '));
+    out.push(r);
+  }
+  return out;
+}
+function buildGalleries(values){
+  const g=getter(values[0]);const out=[];
+  for(const row of values.slice(1)){
+    const raw=g(row,'שם');if(!raw)continue;
+    const r=base('galleries',raw.replace(/⭐/g,'').trim());
+    const city=g(row,'עיר'),type=g(row,'סוג גלריה'),region=g(row,'ישראל / חו״ל','ישראל'),owner=g(row,'בעלים'),cur=g(row,'אוצר/ת'),shows=g(row,'מה מציגה'),call=g(row,'קול קורא');
+    const paper=g(row,'רישום ונייר'),young=g(row,'אמנים צעירים'),grp=g(row,'תערוכות קבוצתיות'),visited=g(row,'ביקרתי');
+    if(/⭐/.test(raw)){r.tags.push(['star','⭐ אפשר להגיש תיק']);addF(r,'star','⭐ אפשר להגיש תיק');}
+    if(/^💰/.test(type))r.tags.push(['former','💰 האמן משלם']);
+    r.sub=[cityShort(city),type].filter(Boolean).join(' · ');
+    r.facts=[['רישום ונייר',paper],['אמנים צעירים',young],['תערוכות קבוצתיות',grp]];
+    r.main=[['עיר',city],['סוג גלריה',type],['בעלים',owner],['אוצר/ת',cur],['מה מציגה',shows],['__facts',''],['קול קורא / איך פונים',call]];
+    r.more=[['סוג',g(row,'סוג')],['ישראל / חו״ל',region],['ביקרתי?',visited],['מייל לפניות (פירוט)',g(row,'מייל לפניות')],['הערות מהקובץ המקורי',g(row,'הערות מהקובץ')]];
+    r.emails=emails(g(row,'מייל לפניות'));r.site=firstUrl(g(row,'אתר'));
+    for(const[k,lab]of Object.entries(NETS))r.nets[k]={url:firstUrl(g(row,'קישור '+lab)),status:'',track:false};
+    checkInfo(r,g,row);
+    addF(r,'type',type||'לא צוין');addF(r,'region',region||'לא צוין');addF(r,'city',cityShort(city)||'לא צוין');
+    addF(r,'paper',yn(paper));addF(r,'young',yn(young));addF(r,'group',yn(grp));addF(r,'visited',visited||'לא צוין');
+    r.relText=[cur,owner].join(' ; ');r.keys=nameKeys(r.name);
+    r.sx=norm([r.name,city,type,owner,cur,shows,g(row,'סוג')].join(' '));
+    out.push(r);
+  }
+  return out;
+}
+function buildMuseums(values){
+  const g=getter(values[0]);const out=[];
+  for(const row of values.slice(1)){
+    const raw=g(row,'שם');if(!raw)continue;
+    const r=base('museums',raw.replace(/⭐/g,'').trim());
+    const city=g(row,'עיר'),contacts=g(row,'אוצרים/אנשי קשר','אוצרים'),acq=g(row,'ועדת רכישה'),visited=g(row,'ביקרתי');
+    r.sub=[city,contacts.split(/\s·\s/)[0]].filter(Boolean).join(' · ').replace(/⭐\s*/g,'');
+    r.contacts=contacts?contacts.split(/\s·\s|\n/).map(s=>s.trim()).filter(Boolean):[];
+    r.main=[['עיר',city],['__contacts',''],['סוג פנייה',g(row,'סוג פנייה')],['פרסים ומענקים',g(row,'פרסים ומענקים')],['ועדת רכישה',acq],['ועדת פרסים',g(row,'ועדת פרסים')]];
+    r.more=[['ביקרתי?',visited],['הערות מהקובץ המקורי',g(row,'הערות מהקובץ')]];
+    r.site=firstUrl(g(row,'אתר'));
+    for(const[k,lab]of Object.entries(NETS))r.nets[k]={url:firstUrl(g(row,'קישור '+lab)),status:'',track:false};
+    checkInfo(r,g,row);
+    addF(r,'city',cityShort(city)||'לא צוין');
+    addF(r,'acq',acq&&!/^לא נמצא/.test(acq)?'יש ועדת רכישה':'לא נמצא');
+    addF(r,'visited',visited||'לא צוין');
+    r.relText=contacts;r.keys=nameKeys(r.name);
+    r.sx=norm([r.name,city,contacts].join(' '));
+    out.push(r);
+  }
+  return out;
+}
+function buildCollectors(values){
+  const g=getter(values[0]);const out=[];
+  for(const row of values.slice(1)){
+    const raw=g(row,'שם (עברית)','שם');if(!raw)continue;
+    const r=base('collectors',raw.replace(/⭐/g,'').trim());
+    r.en=g(row,'שם באנגלית').split(/\s—\s/)[0].trim();
+    const know=g(row,'מה ידוע'),type=g(row,'סוג'),art=g(row,'איזה סוג אמנות'),paper=g(row,'רישום / עבודות','רישום'),young=g(row,'קונה מאמנים צעירים'),close=g(row,'אמנים ישראלים קרובים'),cur=g(row,'אוצר/ת האוסף'),visit=g(row,'אפשר לבקר'),lends=g(row,'משאיל לתערוכות'),mutual=g(row,'קשר משותף'),match=g(row,'התאמה');
+    r.sub=[type,know].filter(Boolean).join(' · ');
+    if(match)r.tags.push(['star','התאמה '+match]);
+    r.main=[['מה ידוע?',know],['סוג',type],['איזה סוג אמנות אוסף/ת',art],['רישום / עבודות על נייר באוסף?',paper],['קונה מאמנים צעירים?',young],['אמנים ישראלים קרובים אליי',close],['אוצר/ת האוסף',cur],['אפשר לבקר?',visit],['משאיל לתערוכות?',lends],['קשר משותף',mutual],['התאמה לעבודה שלי (1–3)',match]];
+    r.site=firstUrl(g(row,'אתר'));
+    for(const[k,lab]of Object.entries(NETS)){const st=netStatus(g(row,'עוקבת '+lab));r.nets[k]={url:firstUrl(g(row,'קישור '+lab)),status:st,track:true};addF(r,k,st);}
+    checkInfo(r,g,row);
+    addF(r,'know',know||'עוד לא נבדק');addF(r,'paper',yn(paper));addF(r,'young',yn(young));addF(r,'match',match||'לא דורג');
+    r.relText=[cur,mutual].join(' ; ');r.keys=nameKeys(r.name);
+    r.sx=norm([r.name,r.en,type,art,close,cur].join(' '));
+    out.push(r);
+  }
+  return out;
+}
+const BUILD={curators:buildCurators,galleries:buildGalleries,museums:buildMuseums,collectors:buildCollectors};
+const FILTERS={
+  curators:[['star','רלוונטיות'],['writer','כותבים'],['aff','שיוך / מוסד'],['field','תחום'],['ig','אינסטגרם'],['fb','פייסבוק'],['li','לינקדאין'],['unv','אימות']],
+  galleries:[['star','הגשת תיק'],['type','סוג גלריה'],['region','ישראל / חו״ל'],['city','עיר',10],['paper','רישום ונייר?'],['young','אמנים צעירים?'],['group','תערוכות קבוצתיות?'],['visited','ביקרתי?'],['unv','אימות']],
+  museums:[['city','עיר',10],['acq','ועדת רכישה'],['visited','ביקרתי?'],['unv','אימות']],
+  collectors:[['know','מה ידוע?'],['paper','רישום / נייר באוסף?'],['young','קונה מאמנים צעירים?'],['match','התאמה לעבודה שלי'],['ig','אינסטגרם'],['unv','אימות']],
+};
+const VALUE_ORDER=['כן','לפעמים','לא','לא ידוע','אחר','עוקבת','נשלחה בקשה','עוד לא טופל','לא קיים','1','2','3','לא דורג','לא צוין'];
+
+function hasWord(t,k){let i=t.indexOf(k);while(i>=0){const p=t[i-1],n=t[i+k.length];const okN=n===' '||n===undefined;const okP=p===' '||p===undefined||(/[ובלהמש]/.test(p)&&(t[i-2]===' '||t[i-2]===undefined));if(okN&&okP)return true;i=t.indexOf(k,i+1);}return false;}
+function computeRelations(all){
+  const idx=all.map(r=>({r,keys:[...new Set(r.keys.map(k=>stripTitles(norm(k))))].filter(k=>k.length>=5&&!GENERIC.has(k))}));
+  for(const a of all){
+    if(!a.relText||!a.relText.replace(/[ ;]/g,''))continue;
+    const segs=a.relText.split(/[;\n·]|\.\s/).map(s=>({raw:s,n:norm(s)})).filter(s=>s.n);
+    for(const{r:b,keys}of idx){
+      if(b===a)continue;
+      for(const k of keys){
+        const seg=segs.find(s=>hasWord(s.n,k));
+        if(seg){const former=/לשעבר|בעבר|לפני כן|היה:/.test(seg.raw);addRel(a,b,former);addRel(b,a,former);break;}
+      }
+    }
+  }
+}
+function addRel(x,y,former){const e=x.relMap.get(y.id);if(e)e.former=e.former&&former;else x.relMap.set(y.id,{id:y.id,former});}
+
+/* ================= מצב ================= */
+let ALL=[],BYID=new Map(),COUNTS={},FCOUNTS={};
+const S={cat:'all',q:'',f:{},panel:false,showAll:{},limit:80,cachedAt:0};
+function loadData(sheets,at){
+  ALL=[];
+  for(const c of ORDER){if(sheets[c]&&sheets[c].length)ALL.push(...BUILD[c](sheets[c]));}
+  ALL.sort((a,b)=>a.name.localeCompare(b.name,'he'));
+  BYID=new Map(ALL.map(r=>[r.id,r]));
+  computeRelations(ALL);
+  for(const r of ALL)r.nn=stripTitles(norm(r.name));
+  COUNTS={};FCOUNTS={};
+  for(const r of ALL){COUNTS[r.cat]=(COUNTS[r.cat]||0)+1;const fc=FCOUNTS[r.cat]=FCOUNTS[r.cat]||{};for(const[g,vals]of Object.entries(r.f)){fc[g]=fc[g]||{};for(const v of new Set(vals))fc[g][v]=(fc[g][v]||0)+1;}}
+  S.cachedAt=at;
+}
+
+/* ================= חיפוש ================= */
+function score(r,toks,q){
+  if(!toks.length)return 1;
+  for(const t of toks)if(!r.sx.includes(t))return 0;
+  const nn=r.nn, en=norm(r.en);
+  if(nn.startsWith(q)||en.startsWith(q))return 100;
+  if(toks.every(t=>nn.split(' ').some(w=>w.startsWith(t))))return 80;
+  if(nn.includes(q)||en.includes(q))return 60;
+  return 20;
+}
+function passFilters(r){for(const[g,set]of Object.entries(S.f)){if(!set.size)continue;const vals=r.f[g]||[];if(!vals.some(v=>set.has(v)))return false;}return true;}
+function search(cat,useFilters=true){
+  const q=stripTitles(norm(S.q));const toks=q?q.split(' '):[];
+  const res=[];
+  for(const r of ALL){if(cat!=='all'&&r.cat!==cat)continue;if(useFilters&&cat!=='all'&&!passFilters(r))continue;const sc=score(r,toks,q);if(sc)res.push([sc,r]);}
+  res.sort((a,b)=>b[0]-a[0]||a[1].name.localeCompare(b[1].name,'he'));
+  return res.map(x=>x[1]);
+}
+function lev(a,b){if(a===b)return 0;const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c;}return p[n];}
+function suggestions(){
+  const q=stripTitles(norm(S.q));if(q.length<2)return[];
+  const lim=Math.max(1,Math.floor(q.length/3));const out=[];
+  for(const r of ALL){
+    const cands=[r.nn,norm(r.en),...r.nn.split(' '),...norm(r.en).split(' ')].filter(Boolean);
+    let best=99;for(const c of cands){const d=Math.min(lev(q,c),c.length>q.length?lev(q,c.slice(0,q.length))+1:99);if(d<best)best=d;}
+    if(best<=lim)out.push([best,r]);
+  }
+  out.sort((a,b)=>a[0]-b[0]||a[1].name.localeCompare(b[1].name,'he'));
+  return out.slice(0,5).map(x=>x[1]);
+}
+
+/* ================= תצוגה ראשית ================= */
+function renderCats(){
+  const box=$('#cats');box.innerHTML='';
+  box.append(h('button',{class:'chip'+(S.cat==='all'?' on':''),onclick:()=>setCat('all')},'הכול',h('span',{class:'n'},ALL.length)));
+  for(const c of ORDER){if(!COUNTS[c])continue;box.append(h('button',{class:'chip cat'+(S.cat===c?' on':''),style:catStyle(c),onclick:()=>setCat(c)},h('span',{class:'dot'}),CATS[c].label,h('span',{class:'n'},COUNTS[c])));}
+  const fb=$('#fbar');fb.innerHTML='';
+  if(S.cat!=='all'){
+    const n=Object.values(S.f).reduce((a,s)=>a+s.size,0);
+    fb.style.cssText=catStyle(S.cat);
+    fb.append(h('button',{class:'fbtn',onclick:()=>{S.panel=!S.panel;render();}},'⚙︎ סינון',n?h('span',{class:'badge'},n):null));
+    for(const[g,set]of Object.entries(S.f))for(const v of set)fb.append(h('button',{class:'fchip',onclick:()=>{set.delete(v);render();}},v,' ✕'));
+  }
+}
+function setCat(c){S.cat=c;S.f={};S.panel=false;S.limit=80;render();window.scrollTo(0,0);}
+function rowEl(r){
+  return h('button',{class:'row',style:catStyle(r.cat),onclick:()=>openDetail(r.id)},
+    h('span',{class:'bar'}),
+    h('div',{class:'body'},
+      h('div',{class:'nm'},r.name,r.tags.map(([k,t])=>h('span',{class:'tag '+k},t))),
+      r.sub?h('div',{class:'sub'},r.sub):null));
+}
+function renderPanel(){
+  const defs=FILTERS[S.cat]||[];const fc=FCOUNTS[S.cat]||{};
+  const p=h('div',{class:'panel',style:catStyle(S.cat)});
+  for(const[g,label,limit]of defs){
+    const counts=fc[g];if(!counts)continue;
+    let vals=Object.entries(counts);
+    vals.sort((a,b)=>{const ia=VALUE_ORDER.indexOf(a[0]),ib=VALUE_ORDER.indexOf(b[0]);if(limit)return b[1]-a[1];if(ia>=0||ib>=0)return(ia<0?99:ia)-(ib<0?99:ib);return b[1]-a[1];});
+    const set=S.f[g]||new Set();
+    const showAll=S.showAll[g];
+    const shown=limit&&!showAll?vals.slice(0,limit):vals;
+    p.append(h('h4',null,label));
+    const opts=h('div',{class:'opts'});
+    for(const[v,n]of shown)opts.append(h('button',{class:'opt'+(set.has(v)?' on':''),onclick:()=>{const s=S.f[g]=S.f[g]||new Set();s.has(v)?s.delete(v):s.add(v);if(!s.size)delete S.f[g];S.limit=80;render();}},v,h('span',{class:'n'},n)));
+    if(limit&&vals.length>limit&&!showAll)opts.append(h('button',{class:'opt',onclick:()=>{S.showAll[g]=true;render();}},`עוד ${vals.length-limit}…`));
+    p.append(opts);
+  }
+  p.append(h('div',{class:'foot'},h('button',{class:'linkbtn',onclick:()=>{S.f={};render();}},'ניקוי סינונים'),h('button',{class:'linkbtn',onclick:()=>{S.panel=false;render();}},'סגירה')));
+  return p;
+}
+function renderStatus(){
+  const st=h('div',{class:'status'});
+  st.append(S.cachedAt?`עודכן ${timeAgo(S.cachedAt)}`:'');
+  if(AUTH.loading)st.append(h('span',{class:'spin',style:'width:14px;height:14px;border-width:2px'}),'מרענן…');
+  else st.append(h('button',{onclick:()=>refresh(true)},'⟳ רענון מהגיליונות'));
+  st.append(h('span',{style:'flex:1'}),h('button',{style:'color:var(--faint);font-weight:500',onclick:()=>{if(confirm('להתנתק ולמחוק את המידע השמור בטלפון?'))signOut();}},'התנתקות'));
+  return st;
+}
+function render(){
+  renderCats();
+  $('#searchBox').classList.toggle('has',!!S.q);
+  const m=$('#main');m.innerHTML='';
+  m.append(renderStatus());
+  if(AUTH.error)m.append(h('div',{class:'err'},AUTH.error));
+  if(S.cat!=='all'&&S.panel)m.append(renderPanel());
+  if(S.cat==='all'){
+    const res=search('all');
+    if(!res.length){m.append(renderEmpty());return;}
+    const cap=S.q?8:5;
+    for(const c of ORDER){
+      const items=res.filter(r=>r.cat===c);if(!items.length)continue;
+      const g=h('section',{class:'group',style:catStyle(c)});
+      g.append(h('div',{class:'ghead'},h('h3',null,h('span',{class:'dot'}),CATS[c].label,h('span',{class:'n'},items.length))));
+      const l=h('div',{class:'list'});items.slice(0,cap).forEach(r=>l.append(rowEl(r)));
+      if(items.length>cap)l.append(h('button',{class:'more',onclick:()=>setCat(c)},S.q?`כל ${items.length} התוצאות ב${CATS[c].label}`:`כל ה${CATS[c].label} (${items.length})`));
+      g.append(l);m.append(g);
+    }
+  }else{
+    const res=search(S.cat);
+    if(!res.length){m.append(renderEmpty());return;}
+    const l=h('div',{class:'list',style:catStyle(S.cat)});
+    res.slice(0,S.limit).forEach(r=>l.append(rowEl(r)));
+    if(res.length>S.limit)l.append(h('button',{class:'more',onclick:()=>{S.limit+=80;render();}},`הצגת עוד (${res.length-S.limit})`));
+    m.append(h('div',{class:'ghead',style:'margin-bottom:8px'},h('h3',null,`${res.length} תוצאות`)));
+    m.append(l);
+  }
+}
+function renderEmpty(){
+  const e=h('div',{class:'empty'});
+  const filtered=S.cat!=='all'&&Object.keys(S.f).length;
+  if(S.q)e.append(h('div',{class:'big'},`„${S.q}" לא נמצא ברשומות`));
+  else e.append(h('div',{class:'big'},'אין רשומות שמתאימות לסינון'));
+  if(filtered)e.append(h('div',null,h('button',{class:'linkbtn',onclick:()=>{S.f={};render();}},'לנקות את הסינונים ולחפש שוב')));
+  if(S.cat!=='all'&&S.q){
+    const other=search('all',false).filter(r=>r.cat!==S.cat);
+    const by={};other.forEach(r=>by[r.cat]=(by[r.cat]||0)+1);
+    for(const[c,n]of Object.entries(by))e.append(h('div',null,h('button',{class:'linkbtn',onclick:()=>setCat(c)},`נמצאו ${n} ב${CATS[c].label} – להציג?`)));
+  }
+  if(S.q){
+    const sg=suggestions();
+    if(sg.length){e.append(h('div',{style:'margin-top:14px'},'אולי התכוונת:'));const box=h('div',{class:'sugg'});sg.forEach(r=>box.append(h('button',{style:catStyle(r.cat),onclick:()=>openDetail(r.id)},h('span',{class:'dot'}),r.name,h('small',null,CATS[r.cat].label))));e.append(box);}
+    e.append(h('div',{style:'margin-top:18px'},h('button',{class:'cta ghost',onclick:()=>openNote({name:'שם חדש',cat:null},`שם חדש להוספה: ${S.q}\n`)},`✏️ הערה: להוסיף את „${S.q}"`)));
+  }
+  return e;
+}
+
+/* ================= כרטיס ================= */
+const ICONS={
+  mail:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>',
+  phone:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>',
+  site:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>',
+  ig:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#C1356B" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="#C1356B"/></svg>',
+  fb:'<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" fill="#1877F2"/><path d="M13.2 20v-6.2h2.1l.3-2.5h-2.4V9.8c0-.7.2-1.2 1.2-1.2h1.3V6.4a17 17 0 0 0-1.9-.1c-1.9 0-3.1 1.1-3.1 3.2v1.8H8.6v2.5h2.1V20z" fill="#fff"/></svg>',
+  li:'<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" fill="#0A66C2"/><path d="M7.5 10h2.2v7H7.5zM8.6 6.5a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6zM11.3 10h2.1v1c.3-.6 1.1-1.2 2.2-1.2 2.3 0 2.7 1.5 2.7 3.5V17h-2.2v-3.3c0-.8 0-1.8-1.1-1.8s-1.3.9-1.3 1.8V17h-2.2z" fill="#fff"/></svg>',
+};
+function ico(k){const s=document.createElement('span');s.innerHTML=ICONS[k];return s.firstChild;}
+function factEl(label,val){const y=yn(val);const cls=y==='כן'?'yes':y==='לפעמים'?'some':y==='לא'?'no':'';return h('span',{class:'fact '+cls},label+': ',h('b',null,val||'לא ידוע'));}
+function relItem(r,e,showAlso){
+  const el=h('div',{class:'rel'+(e.former?' former':''),style:catStyle(r.cat)});
+  el.append(h('button',{class:'main',onclick:()=>openDetail(r.id)},h('span',{class:'dot'}),r.name,e.former?' (לשעבר)':'',h('small',null,CATS[r.cat].label)));
+  if(showAlso&&r.cat!=='curators'){
+    const others=[...r.relMap.values()].filter(x=>x.id!==showAlso&&!x.former).map(x=>BYID.get(x.id)).filter(o=>o&&o.cat==='curators');
+    if(others.length){const a=h('div',{class:'also'},'גם שם:');others.slice(0,10).forEach(o=>a.append(h('button',{onclick:()=>openDetail(o.id)},o.name)));if(others.length>10)a.append(`ועוד ${others.length-10}`);el.append(a);}
+  }
+  return el;
+}
+let CUR=null;
+function openDetail(id,push=true){
+  const r=BYID.get(id);if(!r)return;CUR=r;
+  const sh=$('#sheet');sh.innerHTML='';sh.style.cssText=catStyle(r.cat);
+  sh.append(h('div',{class:'shead'},h('div',{class:'wrap'},
+    h('button',{class:'iconbtn',onclick:()=>history.back(),'aria-label':'חזרה'},'→'),
+    h('div',{class:'ttl'},''),
+    h('button',{class:'iconbtn',onclick:()=>openNote(r)},'✏️ הערה'))));
+  const w=h('div',{class:'wrap'});
+  w.append(h('div',{class:'dhead'},
+    h('span',{class:'pill'},h('span',{class:'dot'}),CATS[r.cat].label),
+    h('h1',null,r.name),
+    r.en?h('div',{class:'en'},r.en):null,
+    r.tags.length?h('div',{class:'tags'},r.tags.map(([k,t])=>h('span',{class:'tag '+k},t))):null));
+  // פעולות
+  const acts=h('div',{class:'actions'});
+  r.emails.forEach(e=>acts.append(h('a',{class:'act',href:'mailto:'+e},ico('mail'),h('span',{class:'lbl'},e))));
+  r.phones.forEach(p=>acts.append(h('a',{class:'act',href:'tel:'+p.replace(/[^\d+]/g,'')},ico('phone'),h('span',{class:'lbl'},p))));
+  if(r.site)acts.append(h('a',{class:'act',href:r.site,target:'_blank',rel:'noopener'},ico('site'),h('span',{class:'lbl'},shortUrl(r.site))));
+  for(const k of Object.keys(NETS)){const n=r.nets[k];if(!n)continue;
+    if(n.url)acts.append(h('a',{class:'act',href:n.url,target:'_blank',rel:'noopener'},ico(k),h('span',null,NETS[k]),n.track?h('small',null,'· '+n.status):null));
+    else if(n.track&&n.status!=='לא קיים'&&n.status!=='עוד לא טופל')acts.append(h('span',{class:'act',style:'opacity:.7'},ico(k),h('small',null,n.status)));
+  }
+  if(acts.children.length)w.append(acts);
+  // שדות
+  const card=h('div',{class:'card'});
+  for(const[k,v]of r.main){
+    if(k==='__facts'){card.append(h('div',{class:'field'},h('div',{class:'k'},'במבט מהיר'),h('div',{class:'facts'},r.facts.map(([l,v])=>factEl(l,v)))));continue;}
+    if(k==='__contacts'){if(!r.contacts.length)continue;const ul=h('ul',{class:'contacts'});r.contacts.forEach(c=>ul.append(h('li',{class:/לשעבר/.test(c)?'former':''},c)));card.append(h('div',{class:'field'},h('div',{class:'k'},'אוצרים / אנשי קשר'),ul));continue;}
+    if(!v)continue;
+    card.append(h('div',{class:'field'},h('div',{class:'k'},k),h('div',{class:'v'},linkText(v))));
+  }
+  if(card.children.length)w.append(card);
+  // קשורים
+  const rels=[...r.relMap.values()].map(e=>[BYID.get(e.id),e]).filter(x=>x[0]);
+  if(rels.length){
+    rels.sort((a,b)=>(a[1].former-b[1].former)||ORDER.indexOf(a[0].cat)-ORDER.indexOf(b[0].cat)||a[0].name.localeCompare(b[0].name,'he'));
+    w.append(h('div',{class:'sec'},'🔗 מי קשור'));
+    const box=h('div',{class:'rels'});rels.forEach(([o,e])=>box.append(relItem(o,e,r.cat==='curators'?r.id:null)));w.append(box);
+  }
+  // עוד
+  const more=r.more.filter(([k,v])=>v);
+  if(more.length){const inner=h('div',{class:'inner'});more.forEach(([k,v])=>inner.append(h('div',{class:'field'},h('div',{class:'k'},k),h('div',{class:'v'},linkText(v)))));w.append(h('details',{class:'fold'},h('summary',null,'עוד פרטים'),inner));}
+  if(r.check||r.checkDate){w.append(h('details',{class:'fold'},h('summary',null,'🔎 הערות בדיקה'),h('div',{class:'inner'},r.checkDate?h('div',{class:'note',style:'margin:0 0 6px'},'תאריך בדיקה: '+r.checkDate):null,h('div',{class:'log'},r.check||'—'))));}
+  w.append(h('div',{class:'dock'},h('button',{class:'cta',onclick:()=>openNote(r)},'✏️ הערה על '+r.name)));
+  sh.append(w);
+  sh.classList.add('open');sh.scrollTop=0;document.body.style.overflow='hidden';
+  if(push)history.pushState({v:'detail',id},'');
+}
+function closeSheet(){$('#sheet').classList.remove('open');document.body.style.overflow='';CUR=null;}
+
+/* ================= הערה ================= */
+function openNote(r,prefill=''){
+  const box=$('#mbox');box.innerHTML='';
+  const ta=h('textarea',{placeholder:'מה רצית לרשום?'});ta.value=prefill;
+  const name=r?r.name:'כללי';const catLabel=r&&r.cat?CATS[r.cat].label:'';
+  box.append(h('h3',null,'✏️ הערה'+(r&&r.cat?' – '+name:'')),
+    h('p',null,'נפתחת אפליקציית המייל עם הכול מוכן. רק ללחוץ "שלח" (מ-odelia.gal.art או odelia72).'),ta,
+    h('div',{class:'btns'},h('button',{class:'cta ghost',onclick:closeModal},'ביטול'),
+      h('button',{class:'cta',onclick:()=>{const text=ta.value.trim();if(!text){ta.focus();return;}
+        const subject=`📱 הערה מהאפליקציה – ${name}`;
+        const body=text+'\n\n—\n'+(r&&r.cat?`רשומה: ${name}\nקטגוריה: ${catLabel}\n`:'הערה כללית\n')+'(נשלח מאפליקציית קשרים)';
+        location.href=`mailto:${NOTE_TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;closeModal();}},'פתיחת מייל')));
+  $('#modal').classList.add('open');setTimeout(()=>{ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);},50);
+}
+function closeModal(){$('#modal').classList.remove('open');}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal();});
+
+/* ================= עוד לא עוקבת ================= */
+let FNET='ig',FLIM=15;
+function getDone(){try{return JSON.parse(localStorage.getItem(LS_DONE)||'{}');}catch(e){return{};}}
+function setDone(d){try{localStorage.setItem(LS_DONE,JSON.stringify(d));}catch(e){}}
+function openFollow(push=true){
+  const sh=$('#sheet');sh.style.cssText='';sh.innerHTML='';
+  sh.append(h('div',{class:'shead'},h('div',{class:'wrap'},h('button',{class:'iconbtn',onclick:()=>history.back()},'→'),h('div',{class:'ttl'},'👥 עוד לא עוקבת'))));
+  const w=h('div',{class:'wrap',id:'fwrap'});sh.append(w);renderFollow();
+  sh.classList.add('open');sh.scrollTop=0;document.body.style.overflow='hidden';
+  if(push)history.pushState({v:'follow'},'');
+}
+function renderFollow(){
+  const w=$('#fwrap');if(!w)return;w.innerHTML='';
+  const done=getDone();const today=todayKey();
+  w.append(h('div',{class:'tabs'},Object.entries(NETS).map(([k,l])=>h('button',{class:FNET===k?'on':'',onclick:()=>{FNET=k;FLIM=15;renderFollow();}},l))));
+  const pend=ALL.filter(r=>r.nets[FNET]&&r.nets[FNET].track&&r.nets[FNET].status==='עוד לא טופל');
+  const key=r=>FNET+':'+r.cat+':'+r.name;
+  const withUrl=pend.filter(r=>r.nets[FNET].url),noUrl=pend.filter(r=>!r.nets[FNET].url);
+  const rank=r=>(r.f.star?0:1);
+  withUrl.sort((a,b)=>rank(a)-rank(b)||a.name.localeCompare(b.name,'he'));
+  const open=withUrl.filter(r=>!done[key(r)]);
+  const todayDone=withUrl.filter(r=>done[key(r)]===today);
+  w.append(h('div',{class:'note'},`${open.length} ממתינים עם קישור · היום סימנת ${todayDone.length}. רלוונטיים (⭐) מופיעים ראשונים.`));
+  const l=h('div',{class:'list'});
+  const shown=[...todayDone,...open.slice(0,FLIM)];
+  shown.forEach(r=>{const k=key(r);const isDone=!!done[k];
+    l.append(h('div',{class:'frow'+(isDone?' done':''),style:catStyle(r.cat)},
+      h('div',{class:'body'},h('button',{class:'nm',onclick:()=>openDetail(r.id)},r.name,r.f.star?h('span',{class:'tag star'},'⭐'):null),h('div',{class:'sub'},CATS[r.cat].label+(r.sub?' · '+r.sub:''))),
+      h('a',{class:'go',href:r.nets[FNET].url,target:'_blank',rel:'noopener'},'פתיחה'),
+      h('button',{class:'tick'+(isDone?' on':''),'aria-label':'טיפלתי',onclick:()=>{const d=getDone();if(d[k])delete d[k];else d[k]=today;setDone(d);renderFollow();}},'✓')));});
+  if(!shown.length)l.append(h('div',{class:'empty'},'אין ממתינים ברשת הזו 🎉'));
+  w.append(l);
+  if(open.length>FLIM)w.append(h('button',{class:'more',style:'border:1px solid var(--line);border-radius:12px;margin-top:8px',onclick:()=>{FLIM+=15;renderFollow();}},`עוד 15 (${open.length-FLIM} נשארו)`));
+  w.append(h('div',{class:'note'},'הסימון ✓ נשמר רק בטלפון הזה. כדי שהגיליון יתעדכן, שלחי לסטודיו את רשימת היום:'));
+  w.append(h('button',{class:'cta ghost',style:'width:100%',onclick:()=>{
+    if(!todayDone.length){toast('עוד לא סימנת אף אחד היום');return;}
+    const body=`היום שלחתי בקשת מעקב ב${NETS[FNET]} ל:\n`+todayDone.map(r=>`• ${r.name} (${CATS[r.cat].label})`).join('\n')+'\n\n(נשלח מאפליקציית קשרים)';
+    location.href=`mailto:${NOTE_TO}?subject=${encodeURIComponent('📱 הערה מהאפליקציה – מעקב ב'+NETS[FNET])}&body=${encodeURIComponent(body)}`;}},`✉️ שליחת רשימת היום (${todayDone.length})`));
+  if(noUrl.length){const inner=h('div',{class:'inner'});noUrl.forEach(r=>inner.append(h('div',{class:'field'},h('button',{class:'linkbtn',style:'padding:0',onclick:()=>openDetail(r.id)},r.name),h('div',{class:'note',style:'margin:0'},CATS[r.cat].label))));w.append(h('details',{class:'fold'},h('summary',null,`בלי קישור בגיליון (${noUrl.length})`),inner));}
+  w.append(h('div',{style:'height:30px'}));
+}
+
+/* ================= ניווט ================= */
+window.addEventListener('popstate',e=>{
+  closeModal();
+  const st=e.state;
+  if(st&&st.v==='detail')openDetail(st.id,false);
+  else if(st&&st.v==='follow')openFollow(false);
+  else closeSheet();
+});
+
+/* ================= גוגל ================= */
+const AUTH={client:null,loading:false,error:''};
+function getToken(){try{const t=JSON.parse(sessionStorage.getItem(SS_TOKEN)||'null');if(t&&t.exp>Date.now()+60000)return t.t;}catch(e){}return null;}
+function initGis(){
+  if(AUTH.client||!window.google||!google.accounts||!google.accounts.oauth2||CLIENT_ID.startsWith('PASTE'))return!!AUTH.client;
+  AUTH.client=google.accounts.oauth2.initTokenClient({client_id:CLIENT_ID,scope:SCOPE,login_hint:LOGIN_HINT,callback:onToken,error_callback:e=>{AUTH.loading=false;AUTH.error=e&&e.type==='popup_closed'?'החלון של גוגל נסגר לפני שההתחברות הסתיימה.':'ההתחברות לא הצליחה. נסי שוב.';paint();}});
+  return true;
+}
+function onToken(resp){
+  if(resp.error){AUTH.loading=false;AUTH.error='ההתחברות בוטלה או נכשלה.';paint();return;}
+  if(!google.accounts.oauth2.hasGrantedAllScopes(resp,SCOPE)){AUTH.loading=false;AUTH.error='צריך לאשר "צפייה בגיליונות" כדי שהאפליקציה תוכל לקרוא אותם.';paint();return;}
+  try{sessionStorage.setItem(SS_TOKEN,JSON.stringify({t:resp.access_token,exp:Date.now()+(resp.expires_in||3600)*1000}));localStorage.setItem(LS_CONSENT,'1');}catch(e){}
+  fetchAll(resp.access_token);
+}
+function signIn(){
+  AUTH.error='';
+  if(!initGis()){AUTH.error=CLIENT_ID.startsWith('PASTE')?'האפליקציה עוד לא חוברה לגוגל (חסר Client ID).':'הרכיב של גוגל עוד נטען – נסי שוב בעוד רגע.';paint();return;}
+  AUTH.loading=true;paint();
+  AUTH.client.requestAccessToken({prompt:localStorage.getItem(LS_CONSENT)?'':'consent'});
+}
+function refresh(user){const t=getToken();if(t)fetchAll(t);else if(user)signIn();}
+async function fetchAll(token){
+  AUTH.loading=true;AUTH.error='';paint();
+  try{
+    const entries=await Promise.all(ORDER.map(async c=>{
+      const res=await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${CATS[c].id}/values/A1:BZ5000`,{headers:{Authorization:'Bearer '+token}});
+      if(res.status===401){const e=new Error('401');e.code=401;throw e;}
+      if(res.status===403||res.status===404){const e=new Error(String(res.status));e.code=res.status;throw e;}
+      if(!res.ok)throw new Error('http '+res.status);
+      const j=await res.json();return[c,j.values||[]];
+    }));
+    const sheets=Object.fromEntries(entries);const at=Date.now();
+    try{localStorage.setItem(LS_CACHE,JSON.stringify({at,sheets}));}catch(e){}
+    loadData(sheets,at);AUTH.loading=false;paint();
+  }catch(e){
+    AUTH.loading=false;
+    if(e.code===401){sessionStorage.removeItem(SS_TOKEN);AUTH.error='החיבור לגוגל פג. לחצי "רענון" כדי להתחבר שוב.';}
+    else if(e.code===403||e.code===404)AUTH.error='לחשבון שנבחר אין גישה לגיליונות. צריך להתחבר עם odelia.gal.art@gmail.com.';
+    else AUTH.error='לא הצלחתי לקרוא את הגיליונות (אין אינטרנט?). מוצג המידע השמור.';
+    paint();
+  }
+}
+function signOut(){
+  const t=getToken();if(t&&window.google)try{google.accounts.oauth2.revoke(t,()=>{});}catch(e){}
+  sessionStorage.removeItem(SS_TOKEN);localStorage.removeItem(LS_CACHE);localStorage.removeItem(LS_CONSENT);ALL=[];S.cachedAt=0;paint();
+}
+
+/* ================= מסך פתיחה ================= */
+function paint(){
+  if(ALL.length){$('#hdr').hidden=false;render();if($('#sheet').classList.contains('open')&&$('#fwrap'))renderFollow();return;}
+  $('#hdr').hidden=true;
+  const m=$('#main');m.innerHTML='';
+  const g=h('div',{class:'gate'},h('img',{src:'icon-192.png',alt:''}),h('h2',null,'קשרים'),
+    h('p',null,'אנשי הקשר שלך בעולם האמנות, ישירות מהגיליונות של הסטודיו.'));
+  if(AUTH.loading)g.append(h('div',{class:'spin'}),h('p',null,'טוען את הגיליונות…'));
+  else{g.append(h('button',{class:'cta',onclick:signIn},'התחברי עם Google'));g.append(h('p',{style:'font-size:14px'},'בחרי בחשבון odelia.gal.art@gmail.com. האפליקציה רק קוראת – לא משנה כלום בגיליונות.'));}
+  if(AUTH.error)g.append(h('div',{class:'err'},AUTH.error));
+  m.append(g);
+}
+
+/* ================= הפעלה ================= */
+let qT;
+$('#q').addEventListener('input',e=>{clearTimeout(qT);qT=setTimeout(()=>{S.q=e.target.value;S.limit=80;render();},60);});
+$('#qClear').addEventListener('click',()=>{$('#q').value='';S.q='';render();$('#q').focus();});
+$('#btnNote').addEventListener('click',()=>openNote(null));
+$('#btnFollow').addEventListener('click',()=>openFollow());
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&getToken()&&Date.now()-S.cachedAt>5*60000&&!AUTH.loading)fetchAll(getToken());});
+(function start(){
+  try{const c=JSON.parse(localStorage.getItem(LS_CACHE)||'null');if(c&&c.sheets)loadData(c.sheets,c.at);}catch(e){}
+  paint();
+  const t=getToken();if(t)fetchAll(t);
+  const iv=setInterval(()=>{if(initGis()||!CLIENT_ID.startsWith('PASTE')&&window.google)clearInterval(iv);},300);
+  setTimeout(()=>clearInterval(iv),15000);
+})();
+window.__kesharim={signOut};
+</script>
+</body>
+</html>
